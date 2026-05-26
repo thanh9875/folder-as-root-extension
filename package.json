@@ -1,0 +1,71 @@
+{
+  "name": "folder-as-root",
+  "displayName": "Folder As Root",
+  "description": "Open a folder in the Explorer as the new workspace root (reloads window).",
+  "version": "0.0.2",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "folderAsRoot.openAsRoot",
+        "title": "Open as Workspace Root"
+      },
+      {
+        "command": "folderAsRoot.openParent",
+        "title": "Folder As Root: Go Up One Directory",
+        "icon": "$(arrow-up)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "folderAsRoot.openAsRoot",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@99"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "folderAsRoot.openParent",
+          "when": "view == workbench.explorer.fileView",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "folderAsRoot.openAsRoot",
+        "key": "enter",
+        "mac": "enter",
+        "when": "filesExplorerFocus && explorerResourceIsFolder && !inputFocus && !explorerResourceIsRoot"
+      },
+      {
+        "command": "folderAsRoot.openAsRoot",
+        "key": "ctrl+shift+enter",
+        "mac": "cmd+shift+enter",
+        "when": "filesExplorerFocus && explorerResourceIsFolder && !inputFocus"
+      },
+      {
+        "command": "folderAsRoot.openParent",
+        "key": "ctrl+shift+up",
+        "mac": "cmd+shift+up",
+        "when": "filesExplorerFocus && !inputFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.4.5"
+  }
+}
